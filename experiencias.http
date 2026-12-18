@@ -1,0 +1,27 @@
+### Listar → 200 (tus experiencias de 2022)
+GET http://localhost:8080/api/experiencias
+
+### Crear → 201 (anioFin null = trabajo actual)
+POST http://localhost:8080/api/experiencias
+Content-Type: application/json
+
+{ "cargo": "Desarrollador Full Stack", "anioInicio": 2024, "anioFin": null,
+  "descripcion": "Portfolio con Angular y Spring Boot", "logoUrl": "", "orden": 10 }
+
+> {% client.global.set("idExp", response.body.id); %}
+
+### Fin anterior al inicio → 400 con "periodoValido"
+POST http://localhost:8080/api/experiencias
+Content-Type: application/json
+
+{ "cargo": "Prueba", "anioInicio": 2023, "anioFin": 2020 }
+
+### Editar → 200
+PUT http://localhost:8080/api/experiencias/{{idExp}}
+Content-Type: application/json
+
+{ "cargo": "Desarrollador Full Stack", "anioInicio": 2024, "anioFin": 2026,
+  "descripcion": "Actualizado", "logoUrl": null, "orden": 10 }
+
+### Borrar → 204
+DELETE http://localhost:8080/api/experiencias/{{idExp}}
