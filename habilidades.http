@@ -1,0 +1,31 @@
+### Listar → 200
+GET http://localhost:8080/api/habilidades
+
+### Crear una habilidad válida → 201 (guarda el id en la variable "id")
+POST http://localhost:8080/api/habilidades
+Content-Type: application/json
+
+{ "nombre": "Docker", "porcentaje": 40, "orden": 20 }
+
+> {% client.global.set("id", response.body.id); %}
+
+### Crear con datos inválidos → 400 con la lista de errores
+POST http://localhost:8080/api/habilidades
+Content-Type: application/json
+
+{ "nombre": "", "porcentaje": 150 }
+
+### Obtener la recién creada → 200
+GET http://localhost:8080/api/habilidades/{{id}}
+
+### Editar → 200
+PUT http://localhost:8080/api/habilidades/{{id}}
+Content-Type: application/json
+
+{ "nombre": "Docker y Docker Compose", "porcentaje": 55, "orden": 20 }
+
+### Borrar → 204
+DELETE http://localhost:8080/api/habilidades/{{id}}
+
+### Verificar que ya no existe → 404
+GET http://localhost:8080/api/habilidades/{{id}}
