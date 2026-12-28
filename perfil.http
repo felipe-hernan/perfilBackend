@@ -1,0 +1,19 @@
+### Ver el perfil → 200
+GET http://localhost:8080/api/perfil
+
+### Datos inválidos → 400
+PUT http://localhost:8080/api/perfil
+Content-Type: application/json
+
+{ "nombre": "", "apellido": "" }
+
+### Editar → 200 (completá con tus datos reales)
+PUT http://localhost:8080/api/perfil
+Content-Type: application/json
+
+{ "nombre": "Felipe", "apellido": "Burgos",
+  "titulo": "Técnico en Electrónica",
+  "profesion": "Estudiante de Ingeniería Informática",
+  "ubicacion": "San Miguel de Tucumán",
+  "descripcion": "Me gustan las nuevas tecnologias y me siento preparado para formar parte de un proyecto tecnologico",
+  "imagenUrl": "assets/perfil.jpg" }
