@@ -4,6 +4,7 @@ GET http://localhost:8080/api/educaciones
 ### Crear → 201 (anioFin null = en curso)
 POST http://localhost:8080/api/educaciones
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 { "titulo": "Ingeniería Informática", "institucion": "Universidad Nacional de Tucumán",
   "anioInicio": 2023, "anioFin": null, "descripcion": "", "orden": 10 }
@@ -13,15 +14,18 @@ Content-Type: application/json
 ### Datos inválidos → 400
 POST http://localhost:8080/api/educaciones
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 { "titulo": "", "institucion": "", "anioInicio": 2024, "anioFin": 2020 }
 
 ### Editar → 200
 PUT http://localhost:8080/api/educaciones/{{idEdu}}
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 { "titulo": "Ingeniería en Informática", "institucion": "UNT",
   "anioInicio": 2023, "anioFin": null, "descripcion": "Cursando", "orden": 10 }
 
 ### Borrar → 204
 DELETE http://localhost:8080/api/educaciones/{{idEdu}}
+Authorization: Bearer {{token}}

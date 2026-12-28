@@ -4,12 +4,14 @@ GET http://localhost:8080/api/perfil
 ### Datos inválidos → 400
 PUT http://localhost:8080/api/perfil
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 { "nombre": "", "apellido": "" }
 
 ### Editar → 200 (completá con tus datos reales)
 PUT http://localhost:8080/api/perfil
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 { "nombre": "Felipe", "apellido": "Burgos",
   "titulo": "Técnico en Electrónica",

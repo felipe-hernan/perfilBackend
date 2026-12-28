@@ -30,4 +30,10 @@ public class GlobalExceptionHandler {
         pd.setProperty("errores", errores);
         return pd;
     }
+    @ExceptionHandler(CredencialesInvalidasException.class)
+    public ProblemDetail credencialesInvalidas(CredencialesInvalidasException ex) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
+        pd.setTitle("Credenciales inválidas");
+        return pd;
+    }
 }

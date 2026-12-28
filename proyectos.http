@@ -4,6 +4,7 @@ GET http://localhost:8080/api/proyectos
 ### Crear → 201
 POST http://localhost:8080/api/proyectos
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 { "nombre": "Portfolio v2", "descripcion": "Angular 22 + Spring Boot 4.2 + PostgreSQL",
   "anio": 2026, "imagenUrl": "", "linkUrl": "https://github.com/felipe-hernan", "orden": 10 }
@@ -13,15 +14,18 @@ Content-Type: application/json
 ### Link sin http → 400
 POST http://localhost:8080/api/proyectos
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 { "nombre": "Prueba", "anio": 2026, "linkUrl": "github.com/felipe-hernan" }
 
 ### Editar → 200
 PUT http://localhost:8080/api/proyectos/{{idProy}}
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 { "nombre": "Portfolio v2", "descripcion": "Con login y roles",
   "anio": 2026, "imagenUrl": null, "linkUrl": null, "orden": 10 }
 
 ### Borrar → 204
 DELETE http://localhost:8080/api/proyectos/{{idProy}}
+Authorization: Bearer {{token}}

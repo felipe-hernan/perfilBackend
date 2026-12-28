@@ -1,0 +1,36 @@
+### 1. Login con contraseña incorrecta → 401
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@perfil.local", "password": "incorrecta" }
+
+### 2. Login correcto → 200 (guarda el token)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@perfil.local", "password": "admin-dev-123" }
+
+> {% client.global.set("token", response.body.token); %}
+
+### 3. ¿Quién soy? → 200
+GET http://localhost:8080/api/auth/yo
+Authorization: Bearer {{token}}
+
+### 4. ¿Quién soy? sin token → 401
+GET http://localhost:8080/api/auth/yo
+
+### 5. GET público sin token → 200
+GET http://localhost:8080/api/habilidades
+
+### 6. Crear sin token → 401
+POST http://localhost:8080/api/habilidades
+Content-Type: application/json
+
+{ "nombre": "Sin token", "porcentaje": 10 }
+
+### 7. Crear con token → 201
+POST http://localhost:8080/api/habilidades
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "nombre": "Spring Security", "porcentaje": 40, "orden": 30 }
