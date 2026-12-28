@@ -36,4 +36,10 @@ public class GlobalExceptionHandler {
         pd.setTitle("Credenciales inválidas");
         return pd;
     }
+    @ExceptionHandler(ReglaDeNegocioException.class)
+    public ProblemDetail reglaDeNegocio(ReglaDeNegocioException ex) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(ex.getEstado(), ex.getMessage());
+        pd.setTitle(ex.getTitulo());
+        return pd;
+    }
 }

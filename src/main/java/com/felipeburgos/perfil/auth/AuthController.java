@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -23,5 +24,10 @@ public class AuthController {
     @GetMapping("/yo")
     public YoResponse yo(@AuthenticationPrincipal Jwt jwt) {
         return new YoResponse(jwt.getSubject(), jwt.getClaimAsStringList("roles"), jwt.getExpiresAt());
+    }
+    @PutMapping("/password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void cambiarPassword(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody CambiarPasswordRequest req) {
+        service.cambiarPassword(jwt.getSubject(), req);
     }
 }

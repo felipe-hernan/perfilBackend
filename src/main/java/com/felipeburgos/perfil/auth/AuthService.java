@@ -3,6 +3,7 @@ package com.felipeburgos.perfil.auth;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.felipeburgos.perfil.comun.ReglaDeNegocioException;
 
 import com.felipeburgos.perfil.comun.CredencialesInvalidasException;
 
@@ -32,5 +33,19 @@ public class AuthService {
                 tokenService.getDuracion().toSeconds(),
                 cuenta.getEmail(),
                 cuenta.getRol().name());
+    }
+    @Transactional
+    public void cambiarPassword(String email, CambiarPasswordRequest req) {
+        Cuenta cuenta = repository.findByEmail(email)
+                .filter(Cuenta::isActiva)
+                .orElseThrow(CredencialesInvalidasException::new);
+
+        if (!passwordEncoder.matches(req.passwordActual(), cuenta.getPasswordHash())) {
+            throw ReglaDeNegocioException.invalida("La contraseña actual no es correcta");
+        }
+        if (req.passwordActual().equals(req.passwordNueva())) {
+            throw ReglaDeNegocioException.invalida("La contraseña nueva tiene que ser distinta de la actual");
+        }
+        cuenta.setPasswordHash(passwordEncoder.encode(req.passwordNueva()));
     }
 }

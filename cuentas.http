@@ -1,0 +1,77 @@
+### 1. Login ADMIN → 200
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@perfil.local", "password": "admin-dev-123" }
+
+> {% client.global.set("token", response.body.token); %}
+
+### 2. Listar cuentas como ADMIN → 200
+GET http://localhost:8080/api/cuentas
+Authorization: Bearer {{token}}
+
+### 3. Crear un EDITOR → 201
+POST http://localhost:8080/api/cuentas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "email": "editor@perfil.local", "password": "editor-dev-123", "rol": "EDITOR" }
+
+> {% client.global.set("idEditor", response.body.id); %}
+
+### 4. Crear con el mismo email → 409
+POST http://localhost:8080/api/cuentas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "email": "editor@perfil.local", "password": "otra-clave-123", "rol": "EDITOR" }
+
+### 5. Login como EDITOR → 200
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "editor@perfil.local", "password": "editor-dev-123" }
+
+> {% client.global.set("tokenEditor", response.body.token); %}
+
+### 6. El EDITOR intenta ver las cuentas → 403
+GET http://localhost:8080/api/cuentas
+Authorization: Bearer {{tokenEditor}}
+
+### 7. El EDITOR sí puede crear contenido → 201
+POST http://localhost:8080/api/habilidades
+Content-Type: application/json
+Authorization: Bearer {{tokenEditor}}
+
+{ "nombre": "Creada por el editor", "porcentaje": 30, "orden": 40 }
+
+### 8. El ADMIN intenta desactivarse a sí mismo → 409
+PUT http://localhost:8080/api/cuentas/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "rol": "ADMIN", "activa": false }
+
+### 9. El ADMIN desactiva al EDITOR → 200
+PUT http://localhost:8080/api/cuentas/{{idEditor}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "rol": "EDITOR", "activa": false }
+
+### 10. El EDITOR desactivado intenta entrar → 401
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "editor@perfil.local", "password": "editor-dev-123" }
+
+### 11. Cambiar contraseña con la actual incorrecta → 400
+PUT http://localhost:8080/api/auth/password
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "passwordActual": "incorrecta", "passwordNueva": "una-clave-nueva-123" }
+
+### 12. Borrar al EDITOR → 204
+DELETE http://localhost:8080/api/cuentas/{{idEditor}}
+Authorization: Bearer {{token}}
