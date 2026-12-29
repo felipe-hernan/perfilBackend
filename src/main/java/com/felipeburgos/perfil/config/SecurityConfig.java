@@ -9,6 +9,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.config.Customizer;
 
 @Configuration
 public class SecurityConfig {
@@ -18,6 +19,7 @@ public class SecurityConfig {
                                    RespuestasSeguridad respuestas) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())   // API sin cookies de sesión: CSRF no aplica
+                .cors(Customizer.withDefaults())   // usa el CorsConfigurationSource de CorsConfig
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         // El orden importa: Spring usa la PRIMERA regla que coincide
