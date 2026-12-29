@@ -5,7 +5,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
-
+import jakarta.servlet.http.HttpServletRequest;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -17,8 +17,8 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public LoginResponse login(@Valid @RequestBody LoginRequest req) {
-        return service.login(req);
+    public LoginResponse login(@Valid @RequestBody LoginRequest req, HttpServletRequest request) {
+        return service.login(req, request.getRemoteAddr());
     }
 
     @GetMapping("/yo")

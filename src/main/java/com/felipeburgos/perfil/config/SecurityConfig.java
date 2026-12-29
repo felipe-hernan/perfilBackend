@@ -14,7 +14,8 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain api(HttpSecurity http, JwtAuthenticationConverter jwtConverter) throws Exception {
+    public SecurityFilterChain api(HttpSecurity http, JwtAuthenticationConverter jwtConverter,
+                                   RespuestasSeguridad respuestas) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())   // API sin cookies de sesión: CSRF no aplica
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -28,10 +29,15 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
                         .requestMatchers("/api/**").hasAnyRole("ADMIN", "EDITOR")
                         .anyRequest().denyAll())
-                .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter)));
+                .exceptionHandling(e -> e
+                        .authenticationEntryPoint(respuestas)
+                        .accessDeniedHandler(respuestas))
+                .oauth2ResourceServer(oauth -> oauth
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter))
+                        .authenticationEntryPoint(respuestas)
+                        .accessDeniedHandler(respuestas));
         return http.build();
     }
-
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

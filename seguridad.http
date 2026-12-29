@@ -1,0 +1,34 @@
+### 1. Sin token → 401 con ProblemDetail
+POST http://localhost:8080/api/habilidades
+Content-Type: application/json
+
+{ "nombre": "Sin token", "porcentaje": 10 }
+
+### 2. Token inventado → 401 con ProblemDetail
+GET http://localhost:8080/api/auth/yo
+Authorization: Bearer esto.no.es-un-token
+
+### 3. Login EDITOR → 200 (creá antes un editor con cuentas.http, pruebas 1 y 3)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "editor@perfil.local", "password": "editor-dev-123" }
+
+> {% client.global.set("tokenEditor", response.body.token); %}
+
+### 4. EDITOR pide las cuentas → 403 con ProblemDetail
+GET http://localhost:8080/api/cuentas
+Authorization: Bearer {{tokenEditor}}
+
+### 5. Login con contraseña incorrecta: ejecutalo 6 veces seguidas
+### Del 1° al 5° → 401 "Credenciales inválidas" · el 6° → 429 "Demasiados intentos"
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@perfil.local", "password": "incorrecta" }
+
+### 6. Durante el bloqueo, incluso la contraseña correcta → 429
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@perfil.local", "password": "admin-dev-123" }

@@ -13,20 +13,31 @@ public class AuthService {
     private final CuentaRepository repository;
     private final PasswordEncoder passwordEncoder;
     private final TokenService tokenService;
+    private final IntentosLoginService intentos;
 
-    public AuthService(CuentaRepository repository, PasswordEncoder passwordEncoder, TokenService tokenService) {
+    public AuthService(CuentaRepository repository, PasswordEncoder passwordEncoder,
+                       TokenService tokenService, IntentosLoginService intentos) {
         this.repository = repository;
         this.passwordEncoder = passwordEncoder;
         this.tokenService = tokenService;
+        this.intentos = intentos;
     }
 
     @Transactional(readOnly = true)
-    public LoginResponse login(LoginRequest req) {
+    public LoginResponse login(LoginRequest req, String ip) {
+        intentos.verificar(ip);
+
         Cuenta cuenta = repository.findByEmail(req.email().trim().toLowerCase())
                 .filter(Cuenta::isActiva)
                 .filter(c -> passwordEncoder.matches(req.password(), c.getPasswordHash()))
-                .orElseThrow(CredencialesInvalidasException::new);
+                .orElse(null);
 
+        if (cuenta == null) {
+            intentos.registrarFallo(ip);
+            throw new CredencialesInvalidasException();
+        }
+
+        intentos.registrarExito(ip);
         return new LoginResponse(
                 tokenService.generar(cuenta),
                 "Bearer",
