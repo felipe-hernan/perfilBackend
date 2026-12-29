@@ -33,3 +33,7 @@ Authorization: Bearer {{token}}
 
 ### Verificar que ya no existe → 404
 GET http://localhost:8080/api/habilidades/{{id}}
+
+###
+DELETE http://localhost:8080/api/habilidades/7
+Authorization: Bearer {{token}}

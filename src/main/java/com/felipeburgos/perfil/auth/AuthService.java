@@ -1,11 +1,10 @@
 package com.felipeburgos.perfil.auth;
 
+import com.felipeburgos.perfil.comun.CredencialesInvalidasException;
+import com.felipeburgos.perfil.comun.ReglaDeNegocioException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.felipeburgos.perfil.comun.ReglaDeNegocioException;
-
-import com.felipeburgos.perfil.comun.CredencialesInvalidasException;
 
 @Service
 public class AuthService {
